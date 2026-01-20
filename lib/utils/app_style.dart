@@ -1,0 +1,7 @@
+import 'package:flutter/material.dart';
+
+class AppStyle {
+  AppStyle._();
+
+  static const Color backgroundColor = Color(0xFFF5F5F5);
+}
