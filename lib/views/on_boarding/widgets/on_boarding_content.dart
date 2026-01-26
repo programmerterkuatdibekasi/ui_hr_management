@@ -6,11 +6,13 @@ import '../../../widgets/widgets.dart';
 
 class OnBoardingContent extends StatelessWidget {
   final OnBoardingModel onBoarding;
+  final int index;
   final VoidCallback onNext, onSkip, onSignIn, onSignUp;
   final bool isLastIndex, isActive;
   const OnBoardingContent({
     super.key, 
     required this.onBoarding, 
+    required this.index, 
     required this.isLastIndex, 
     required this.isActive,
     required this.onNext,
@@ -53,7 +55,7 @@ class OnBoardingContent extends StatelessWidget {
             children: List.generate(3, (index) => AppCard(
                 width: 20.0,
                 height: 6.0,
-                backgroundColor: AppColorStyle.buttonBackgroundPrimary,
+                backgroundColor: index == this.index ? AppColorStyle.buttonBackgroundPrimary : AppColorStyle.purple100,
                 elevation: 0.0,
                 child: SizedBox.shrink()
               ),

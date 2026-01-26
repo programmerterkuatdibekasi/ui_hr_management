@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_hr_management/models/on_boarding_model.dart';
 import 'package:ui_hr_management/providers/on_boarding_provider.dart';
+import 'package:ui_hr_management/utils/dialog_helper.dart';
+import 'package:ui_hr_management/views/auth/sign_in_bottom_sheet_view.dart';
 import 'package:ui_hr_management/views/on_boarding/widgets/on_boarding_content.dart';
 import '../../gen/assets.gen.dart';
 class OnBoardingView extends ConsumerStatefulWidget {
@@ -65,6 +67,7 @@ class _OnBoardingViewState extends ConsumerState<OnBoardingView> {
             final bool isLastIndex = index == listOnBoarding.length - 1;
             return OnBoardingContent(
               onBoarding: onBoarding,
+              index: index,
               isActive: isActive,
               isLastIndex: isLastIndex,
               onNext: () => _pageController.nextPage(
@@ -77,7 +80,10 @@ class _OnBoardingViewState extends ConsumerState<OnBoardingView> {
                 curve: Curves.easeInOut,
               ),
               onSignIn: () {
-                
+                DialogHelper.showBottomSheet(
+                  context: context, 
+                  child: SignInBottomSheetView()
+                );
               },
               onSignUp: () {
                 
